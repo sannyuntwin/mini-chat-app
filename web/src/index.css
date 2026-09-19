@@ -1,0 +1,17 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Myanmar script: fonts that ship with the OS, and extra line height for stacked marks */
+.my {
+  font-family: 'Myanmar Text', 'Noto Sans Myanmar', 'Padauk', 'Myanmar Sangam MN', 'Pyidaungsu', sans-serif;
+  line-height: 1.7;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  background: linear-gradient(160deg, #e6efff 0%, #f6f9ff 100%) fixed;
+  min-height: 100vh;
+}

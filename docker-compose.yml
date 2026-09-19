@@ -14,28 +14,32 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
 
-  # Backend
-  backend:
+  # Server (FastAPI)
+  server:
     build:
-      context: ./backend
-    container_name: mini-chat-backend
+      context: ./server
+    container_name: mini-chat-server
     ports:
       - "8000:8000"
     environment:
       DATABASE_URL: postgresql+psycopg2://chatuser:chatpass@db:5432/mini_chat
+      # signs login tokens - set a real secret in your environment / .env for anything but local use
+      SECRET_KEY: ${SECRET_KEY:-dev-only-change-me}
     depends_on:
       - db
     command: ["./start.sh"]   # ⭐ use start.sh instead of raw uvicorn command
 
-  # Frontend
-  frontend:
+  # Web (React + Vite)
+  web:
     build:
-      context: ./frontend
-    container_name: mini-chat-frontend
+      context: ./web
+      args:
+        VITE_WS_URL: ws://localhost:8000/ws
+    container_name: mini-chat-web
     ports:
       - "3000:80"
     depends_on:
-      - backend
+      - server
       
 volumes:
   pgdata:
